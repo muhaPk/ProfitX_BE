@@ -32,3 +32,45 @@ model User {
   //Relations and Indexes
  
 }
+
+model Addresses {
+  id        String   @id @default(uuid())
+  user_id   String?
+  address   String
+  status    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BitcoinAddress {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  address   String   @unique
+  label     String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  
+  // Relations
+  transactions BitcoinTransaction[]
+  
+  @@map("bitcoin_addresses")
+}
+
+model BitcoinTransaction {
+  id            String   @id @default(uuid())
+  addressId     String   @map("address_id")
+  txHash        String   @unique @map("tx_hash")
+  amount        BigInt   // in satoshis
+  confirmations Int      @default(0)
+  blockHeight   Int?     @map("block_height")
+  timestamp     DateTime
+  type          String   // 'received' or 'sent'
+  status        String   // 'pending', 'confirmed', or 'failed'
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+  
+  // Relations
+  address BitcoinAddress @relation(fields: [addressId], references: [id], onDelete: Cascade)
+  
+  @@map("bitcoin_transactions")
+}

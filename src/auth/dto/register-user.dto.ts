@@ -39,8 +39,8 @@ export class RegisterUserDto {
     @IsString()
     @MinLength(6)
     @MaxLength(16)
-    @Matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/, {
-        message: 'Password must contain at least one uppercase, one lowercase and one number',
+    @Matches(/^(?=.*[a-z])(?=.*\d).+$/, {
+        message: 'Password must contain at least one lowercase letter and one number',
     })
     @NotContains(' ', { message: 'El password no debe contener espacios' }) 
     password: string;

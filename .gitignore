@@ -2,6 +2,9 @@
 /dist
 /node_modules
 
+# Yarn
+.yarn/cache/
+
 # Logs
 logs
 *.log
